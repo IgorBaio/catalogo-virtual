@@ -36,7 +36,8 @@ export const useCartStore = create<CartStoreType>()(
       decreaseFromCart: (id: number) =>
         set((state: CartStoreType) => ({
           cartItem: state.cartItem.map((i) =>{
-            return i.product.id === id
+            console.log('i.quantity', i.quantity)
+            return i.product.id === id && i.quantity > 1
               ? { ...i, quantity: Math.max(1, i.quantity - 1), totalPrice: i.totalPrice - i.product.price }
               : i}
           ),
